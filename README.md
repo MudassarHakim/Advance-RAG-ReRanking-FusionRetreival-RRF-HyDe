@@ -1,22 +1,20 @@
-# 📚 Advanced RAG Tutorials
+# 🚀 Advance RAG: HyDe, Fusion Retrieval (RRF), & ReRanking
 
-> A comprehensive collection of production-ready notebooks covering cutting-edge Retrieval-Augmented Generation (RAG) techniques
+> A comprehensive collection of production-ready notebooks covering cutting-edge Retrieval-Augmented Generation (RAG) techniques, specifically focused on **Query Expansion**, **Hybrid Search**, and **Intelligent ReRanking**.
 
 ---
 
 ## 🎯 Overview
 
-This repository provides hands-on tutorials for implementing advanced RAG systems, from foundational techniques to production-scale deployments. Each notebook demonstrates practical implementations using industry-standard frameworks (LangChain, LlamaIndex) and includes side-by-side comparisons to help you choose the right approach for your use case.
+This repository provides hands-on tutorials for implementing advanced RAG systems. It focuses on solving the most common retrieval problems: semantic gaps, keyword mismatches, and noise in retrieved documents. Each notebook demonstrates practical implementations using industry-standard frameworks (LangChain, LlamaIndex) and includes side-by-side comparisons.
 
-**What you'll learn:**
-- Query optimization and expansion techniques
-- Hybrid retrieval strategies combining dense and sparse methods
-- Intelligent reranking and document filtering
-- Adaptive retrieval systems that dynamically select strategies
-- Production-scale sparse retrieval with Milvus
-- Context enrichment for improved answer quality
-
-**Target audience:** ML engineers, data scientists, and developers building RAG applications
+### 🛡️ Best Practices Implemented
+- **Modular Retrieval**: Separating retrieval into stages (Fetch → Filter → Rerank) for better controllable accuracy.
+- **Query Refinement**: Never searching with raw user queries; always expanding or transforming them first.
+- **Score Normalization**: Using techniques like RRF to fairly combine scores from different "math brains" (statistical vs. neural).
+- **Environment Safety**: Comprehensive `.env` management and robust Docker-based database setups.
+- **Automatic Connection Handling**: Notebook-level logic that ensures database connections are automatically restored.
+- **Structured Outputs**: Using Pydantic to ensure LLM rankings and classifications are machine-readable and consistent.
 
 ---
 
@@ -276,11 +274,13 @@ jupyter lab
 ### 5. For Milvus (sparse embeddings notebook)
 ```bash
 # Start Milvus using Docker
-docker compose up -d
-
-# Or use standalone script
 bash standalone_embed.sh start
 ```
+
+**⚠️ Troubleshooting Milvus:**
+- **Connection Errors:** Ensure Docker is running. If you get a `ConnectionNotExistException` in the notebook, double-check that the `MilvusClient` and `connections.connect` settings match your Docker port (default `19530`).
+- **Index Errors:** Sparse vectors *require* an index before being loaded. The notebooks now contain robust logic (`ensure_milvus_ready`) to handle this automatically!
+- **Disk Space:** Milvus stores data in the `volumes/` directory. If search fails, ensure you have sufficient disk space.
 
 ---
 
